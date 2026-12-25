@@ -1,0 +1,29 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Maven build output
+target/
+**/target/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Spring Boot local configuration
+application-local.yml
+application-local.yaml
+application-secrets.yml
+application-secrets.yaml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.git-backup/

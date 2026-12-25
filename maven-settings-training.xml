@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Spring Boot Training - Maven Settings
+  =====================================
+
+  This configuration provides an isolated Maven environment
+  for Spring Boot learning projects.
+
+  Features:
+  - Uses Maven Central for dependencies
+  - Maintains a separate local Maven repository
+  - Avoids affecting existing Maven configurations
+  - Supports independent project configuration
+
+  Usage:
+      mvn -s maven-settings-training.xml clean install
+
+  IntelliJ IDEA:
+      Settings > Build, Execution, Deployment > Build Tools > Maven
+
+      User settings file:
+          Select maven-settings-training.xml
+
+      Local repository:
+          ${user.home}/.m2/training-repo
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                              http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <!-- Training jars live here, NOT in your client repository. -->
+  <localRepository>${user.home}/.m2/training-repo</localRepository>
+
+  <interactiveMode>false</interactiveMode>
+
+  <!--
+    No <mirrors> block on purpose: we go straight to Maven Central.
+    Verified reachable from the network (HTTP 200, no proxy needed).
+
+    ONLY if your network blocks Central, uncomment and point at your
+    Artifactory - and make sure it proxies Maven Central, or Spring Boot
+    4.1.2 will not resolve.
+
+    <mirrors>
+      <mirror>
+        <id>corporate</id>
+        <mirrorOf>*</mirrorOf>
+        <url>https://your.artifactory/artifactory/maven-remote</url>
+      </mirror>
+    </mirrors>
+  -->
+
+  <profiles>
+    <profile>
+      <id>training</id>
+      <repositories>
+        <repository>
+          <id>central</id>
+          <url>https://repo.maven.apache.org/maven2</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>central</id>
+          <url>https://repo.maven.apache.org/maven2</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+
+  <activeProfiles>
+    <activeProfile>training</activeProfile>
+  </activeProfiles>
+
+</settings>

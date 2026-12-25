@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Spring Boot parent: manages versions of ALL Spring and 3rd-party libraries -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.2</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.exor.training</groupId>
+    <artifactId>springboot-training</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>EXOR Spring Boot Training - Samples</name>
+
+    <properties>
+        <java.version>21</java.version>
+        <springdoc.version>3.2.0</springdoc.version>
+    </properties>
+
+    <modules>
+        <module>week01-hello</module>
+<!--        <module>week02-core-di</module>-->
+<!--        <module>week03-config</module>-->
+<!--        <module>week04-rest</module>-->
+<!--        <module>week05-validation</module>-->
+<!--        <module>week06-jpa</module>-->
+<!--        <module>week07-jpa-advanced</module>-->
+<!--        <module>week08-testing</module>-->
+<!--        <module>week09-security</module>-->
+<!--        <module>week10-integration</module>-->
+<!--        <module>capstone-service-center</module>-->
+    </modules>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
