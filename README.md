@@ -143,6 +143,99 @@ Before running the applications, install:
 
 ---
 
+## ⚙️ Development Environment Setup
+
+### Prerequisites
+
+Before running the Spring Boot applications, install:
+
+- Java Development Kit (JDK) 21
+- IntelliJ IDEA
+- Maven 3.9+ (or the Maven version bundled with IntelliJ IDEA)
+- Git
+
+### Install IntelliJ IDEA
+
+Download IntelliJ IDEA for Windows:
+
+[Download IntelliJ IDEA](https://www.jetbrains.com/idea/download/?section=windows)
+
+### Configure Java 21
+
+1. Open IntelliJ IDEA.
+2. Navigate to **File → Project Structure**.
+3. Select **Project → SDK**.
+4. Click **Download JDK**.
+5. Configure:
+    - Version: `21`
+    - Vendor: `Microsoft OpenJDK`
+6. Click **Download**.
+7. Ensure Java 21 is selected as the Project SDK.
+
+### Maven Project Structure
+
+The repository uses a Maven parent project with
+individual weekly modules.
+
+    java-springboot/
+    │
+    ├── pom.xml
+    ├── maven-settings-training.xml
+    │
+    ├── week01-hello/
+    │   ├── pom.xml
+    │   └── src/
+    │
+    └── README.md
+
+The parent `pom.xml` and `maven-settings-training.xml`
+must remain at the repository root.
+
+### Build the Project
+
+From the repository root, execute:
+
+    mvn -s maven-settings-training.xml clean install
+
+Alternatively, use:
+
+    mvn clean install
+
+The second command uses your default Maven settings.
+
+### Important Development Workflow
+
+Always follow these two steps:
+
+**Step 1: Build the application**
+
+    mvn clean install
+
+**Step 2: Run the Spring Boot application**
+
+    mvn spring-boot:run
+
+When using the custom training settings, pass the
+appropriate `-s` option.
+
+### IntelliJ Project Configuration
+
+After cloning the repository:
+
+1. Open the repository root in IntelliJ IDEA.
+2. Allow Maven to import the project.
+3. Configure JDK 21.
+4. Verify that the weekly module is recognized.
+5. Build the application before running it.
+
+IDE-generated configuration files such as `.idea/`
+and `workspace.xml` are excluded from Git.
+
+This avoids sharing machine-specific paths and
+personal development environment settings.
+
+---
+
 ## ▶️ Build the Project
 
 Clone the repository:

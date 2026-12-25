@@ -17,6 +17,271 @@ and Service layer.
 
 ---
 
+# 🚀 Week 01 - Setup, Build and Run Instructions
+
+## 1. Download the Project
+
+Download the Week 1 project ZIP file and extract it.
+
+Alternatively, clone the complete GitHub repository.
+
+When using the complete repository, preserve the
+parent Maven project structure.
+
+## 2. Install IntelliJ IDEA
+
+Download IntelliJ IDEA for Windows:
+
+[Download IntelliJ IDEA](https://www.jetbrains.com/idea/download/?section=windows)
+
+Install and launch IntelliJ IDEA.
+
+## 3. Open the Project
+
+1. Open IntelliJ IDEA.
+2. Navigate to **File → Open**.
+3. Select the extracted project folder.
+4. Click **Open**.
+5. Allow IntelliJ to import the Maven project.
+
+**Recommended:** When working with the complete
+12-week repository, open the repository root
+rather than only the `week01-hello` folder.
+
+This ensures IntelliJ recognizes the parent
+Maven project and its modules.
+
+## 4. Configure Java 21
+
+Navigate to:
+
+**File → Project Structure → Project → SDK**
+
+Click **Download JDK**.
+
+Select:
+
+| Setting | Value |
+|---------|-------|
+| JDK Version | 21 |
+| Vendor | Microsoft OpenJDK |
+
+Click **Download**.
+
+After installation, verify that Java 21
+is selected as the Project SDK.
+
+## 5. Verify the Maven Configuration
+
+The project structure should contain:
+
+    java-springboot/
+    │
+    ├── pom.xml
+    ├── maven-settings-training.xml
+    │
+    └── week01-hello/
+        ├── pom.xml
+        └── src/
+
+The parent `pom.xml` and Maven training settings
+file belong outside the `week01-hello` module.
+
+When using a standalone ZIP containing only
+`week01-hello`, ensure the required parent POM
+is also available or configure the module
+to build independently.
+
+## 6. Build the Application
+
+Open a terminal at the repository root.
+
+Execute:
+
+    mvn -s maven-settings-training.xml clean install
+
+Alternatively:
+
+    mvn clean install
+
+A successful Maven build displays:
+
+    BUILD SUCCESS
+
+## 7. Run the Spring Boot Application
+
+Open the following Java class:
+
+    week01-hello/src/main/java/
+    com/exor/training/week01/HelloApplication.java
+
+Locate the main method.
+
+A green Run icon should normally appear
+beside the main method in IntelliJ IDEA.
+
+Click **Run**.
+
+Alternatively, open a terminal inside
+the `week01-hello` module and execute:
+
+    mvn -s ../maven-settings-training.xml spring-boot:run
+
+## 8. Verify Application Startup
+
+Check the IntelliJ Run console.
+
+A successful startup displays a message similar to:
+
+    Started HelloApplication in 2.5 seconds
+
+The startup time may vary.
+
+This confirms that the Spring Boot application
+has started successfully.
+
+## 9. Test the REST API
+
+Open your browser.
+
+### Endpoint 1: Default Greeting
+
+URL:
+
+http://localhost:8080/hello
+
+This endpoint returns the default greeting
+configured in the application.
+
+### Endpoint 2: Personalized Greeting
+
+URL:
+
+http://localhost:8080/hello?name=Sachin
+
+This endpoint demonstrates passing a query
+parameter to the Spring Boot application.
+
+The returned greeting depends on the
+implementation of HelloController.
+
+### Verify Using curl
+
+Default greeting:
+
+    curl -i http://localhost:8080/hello
+
+Personalized greeting:
+
+    curl -i "http://localhost:8080/hello?name=Sachin"
+
+Verify that the API returns:
+
+- HTTP 200 OK
+- The expected greeting response
+
+## 10. Important Development Workflow
+
+Always remember these two steps.
+
+### Step 1: Build
+
+    mvn clean install
+
+### Step 2: Run
+
+    mvn spring-boot:run
+
+When using the custom Maven settings file,
+include the appropriate `-s` argument.
+
+Building verifies the project.
+
+Running starts the Spring Boot application.
+
+## 11. IntelliJ Workspace Configuration
+
+IntelliJ may generate local configuration files
+containing machine-specific paths.
+
+Examples include:
+
+- `.idea/workspace.xml`
+- `*.iml`
+- Local SDK references
+
+These files should not be committed to GitHub.
+
+If using a ZIP created on another computer,
+remove outdated machine-specific references
+or allow IntelliJ to regenerate its local settings.
+
+The repository's `.gitignore` excludes
+IntelliJ-generated configuration files.
+
+## 12. Troubleshooting
+
+### Green Run Icon Not Visible
+
+Verify:
+
+1. Java 21 is configured.
+2. Maven project import completed.
+3. `src/main/java` is recognized as a source folder.
+4. HelloApplication contains a valid main method.
+5. The correct Maven module is selected.
+
+### Maven Build Failure
+
+Check:
+
+- Parent POM location
+- Module directory structure
+- Maven settings file path
+- Java version
+- Dependency resolution
+
+### Port 8080 Already in Use
+
+Stop the application currently using port 8080.
+
+Alternatively, configure another server port
+and use that port in your test URL.
+
+### Maven Clean Failure
+
+If Maven cannot delete the `target` directory:
+
+1. Stop running applications.
+2. Close processes using generated build files.
+3. Remove the generated `target` directory.
+4. Rebuild the project.
+
+Avoid keeping active Maven projects inside
+automatically synchronized folders when possible.
+
+## ✅ Completion Checklist
+
+- [x] IntelliJ IDEA configured
+- [x] Java 21 configured
+- [x] Maven project imported
+- [x] Parent POM configured
+- [x] Spring Boot application built
+- [x] HelloApplication executed
+- [x] Week 1 exercise completed
+
+## 🎯 Learning Outcome
+
+Successfully configured, built, and executed
+a Spring Boot application using Java 21,
+Maven, and IntelliJ IDEA.
+
+Learned how to run REST endpoints,
+pass query parameters, and troubleshoot
+common Maven and IDE configuration issues.
+
+---
+
 ## 🎯 Learning Objectives
 
 By completing this module, I learned to:
